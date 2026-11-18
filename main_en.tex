@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+
+% encoding & fonts
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fourier}
+% packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+% colors
+\usepackage{xcolor}
+\definecolor{dark}{rgb}{0.2, 0.2, 0.2}
+\definecolor{accent}{rgb}{0.8, 0.2, 0.2}
+\definecolor{gris}{rgb}{0.4, 0.4, 0.4}
+% style
+\pagestyle{empty}
+\usepackage[top=3.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm]{geometry}
+\setlength{\parindent}{0pt} % Removes paragraph indentation
+\hypersetup{
+    colorlinks=true,
+    urlcolor=white,
+}
+% shortcuts
+\newcommand{\normal}[1]{{\normalfont{#1}}}
+\newcommand{\gras}[1]{{\bfseries{#1}}}
+\newcommand{\lien}[2]{\href{#1}{\uline{#2}}}
+% sections
+\newcommand{\sectiontitle}[2]{
+    {\large\gras{\color{accent}(#1) \color{dark}\MakeUppercase{#2}}} \\[5pt]
+}
+\newcommand{\sectioncontent}[1]{
+    {#1}
+    \vspace{5pt}
+}
+% entry (1: title, 2: field, 3: date)
+\newcommand{\entry}[3]{
+    \gras{#1}
+    {\color{gris}\normal{-- #2} }
+    {\hfill\color{gris}\normal{#3}}
+    \par
+}
+\begin{document}
+
+
+% Header
+\begin{tikzpicture}[remember picture,overlay]
+    % Banner
+    \draw[dark, fill] (current page.north west) rectangle ([yshift=-3.6cm]current page.north east);
+
+    % Profile picture
+    \node[
+    circle,
+    draw=accent,
+    line width=2pt,
+    minimum size=3cm,
+    path picture={
+        \node[anchor=center] at ([xshift=-0.3cm, yshift=-0.5cm]path picture bounding box.center) {
+            \includegraphics[width=5cm, height=5cm]{photo_linkedin.png} 
+        };
+    }]
+    at ([xshift=0.5cm, yshift=-1.8cm]current page.north west) [anchor=west] {};
+
+    % Name, surname, title
+    \node[text=white, anchor=west, align=left] at ([xshift=4cm, yshift=-1.8cm]current page.north west) {
+        \color{accent}\fontsize{26}{28}\gras{Brendan SAINT GERMES} \\[5pt]
+        \fontsize{16}{18}\normal{Engineering Student at INSA Toulouse} \\[5pt]
+        \color{accent}\fontsize{12}{14}\normal{> Software/Network Engineering Internship} 
+    };
+
+    % Contact information
+    \node[text=white, anchor=east, align=right] at ([xshift=-0.5cm, yshift=-1.8cm]current page.north east) {
+        \normal{+33 7 11 22 33 44} \\[2pt]
+        \normal{\lien{mailto:xxxxxx@insa-toulouse.fr}{xxxxxx@insa-toulouse.fr}} \\[2pt]
+        \normal{Toulouse, France} \\[2pt]
+        \normal{\lien{https://www.linkedin.com/in/xxxxxxxxxx/}{linkedin.com/in/xxxxxxxxxx}}
+    };
+\end{tikzpicture}
+
+% Objective
+\sectiontitle{01}{Objective}
+\sectioncontent{
+    \normalsize\normal{Currently seeking a 12-to-16-week internship in software development or network engineering, available starting June 2027.}
+}
+
+% Skills
+\sectiontitle{02}{Skills}
+\sectioncontent{
+    \begin{tabular}{p{3.5cm} p{13.5cm}}
+        \gras{IT \& Hardware} & {Linux, Git, Docker, Computer Architecture, Digital \& Analog Electronics} \\
+        \gras{Languages} & {Python, C/C++, TypeScript/JavaScript, Java, Kotlin, SQL, Ada, HTML, CSS} \\
+        \gras{Networks \& Telecom} & {OSI Model, TCP/IP, UDP, Routing \& Addressing, DNS, SMTP} \\
+        % \gras{Networks \& Telecom} & {CCNA Training (Cisco Academy), TCP/IP, UDP, Routing \& Addressing, DNS, SMTP} \\
+        \gras{Languages} & {French (Native), English (B2+), Spanish (B1)} \\
+        \gras{Soft Skills \& Other} & {Attention to detail, Curiosity, Teamwork, Goal-oriented, Logistics management, Driver's License} \\
+        % \gras{Miscellaneous} & {Driver's License} \\
+    \end{tabular}
+}
+
+% Education
+\sectiontitle{03}{Education}
+\sectioncontent{
+    % INSA, Master's degree / Engineering cycle
+    \entry{INSA Toulouse - Master's in Engineering}{Computer Science and Networks, 4th year}{2025 - 2028}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{Specialization in "Communicating Systems"}
+    \end{itemize}
+    % SKKU
+    \entry{Sungkyunkwan University (Seoul, South Korea)}{Exchange Semester, Telecommunications Networks}{Sept - Dec 2026}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{Wireless communications, advanced computer networks, open-source collaboration tools}
+    \end{itemize}
+    % INSA, preparatory cycle
+    \entry{INSA Toulouse - Integrated Preparatory Cycle}{Engineering Sciences and Techniques}{2023 - 2025}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{Pre-major track in "Modeling, Computer Science, and Communication"}
+    \end{itemize}
+    % High school, BAC + BIA
+    \entry{Lycée Saint-John Perse}{French General Baccalaureate}{2022 - 2023}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{Mathematics \& Physics-Chemistry, Advanced Mathematics option (Highest Honors / Mention Très Bien)}
+        \item \normal{Aeronautical Initiation Certificate - BIA (Highest Honors)}
+    \end{itemize}
+}
+
+% Personal Projects
+\sectiontitle{04}{Personal Projects}
+\sectioncontent{
+    % ChronoSki
+    \entry{ChronoSki}{Ski Timing System}{}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{Two ESP32 microcontrollers (start and finish) communicating via LoRa antennas.}
+        \item \normal{Start trigger wand and ultrasonic sensor module detecting the skier's arrival.}
+        \item \normal{Web interface built to display and track skiers' times.}
+        \item \normal{Technologies used: C++ (ESP32), HTML/CSS/JS (Web Interface).}
+        \item \normal{Deployed and used over two seasons during competitive ski club training sessions.}
+    \end{itemize}
+    % LEDs
+    \entry{LEDs}{LED Strip Control Station}{}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{ESP32 microcontroller communicating with an Android application via Bluetooth Low Energy (BLE).}
+        \item \normal{Technologies used: TypeScript (mobile app) and C++ (ESP32).}
+    \end{itemize}
+}
+
+% Work Experience
+\sectiontitle{05}{Work Experience}
+\sectioncontent{
+    % TE Connectivity (blue-collar internship)
+    \entry{TE Connectivity}{Production Operator}{July 2024}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{Supplied and monitored a humidity sensor production line for the automotive sector.}
+        \item \normal{Assembled precision components (cables, metal clips).}
+        \item \normal{Conducted rigorous quality inspections in compliance with industrial standards.}
+    \end{itemize}
+    % EARL Marine
+    \entry{EARL Marine}{Agricultural Worker}{July 2022}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{Performed manual detasseling of corn crops.}
+        \item \normal{Collaborated closely within a team of seasonal workers.}
+        \item \normal{Ensured compliance with agricultural quality standards.}
+    \end{itemize}
+}
+
+% Extracurricular Activities
+\sectiontitle{06}{Extracurricular Activities}
+\sectioncontent{
+    \entry{Speed Skiing}{French National Team Member}{2022 - Present}
+    \begin{itemize}[leftmargin=1cm, nosep, label=\textbullet]
+        \item \normal{3 World Cup podium finishes}
+        \item \normal{Personal best of 173.49 km/h (Junior category)}
+        \item \normal{Competed internationally across 4 countries}
+        \item \normal{Custom equipment design and fabrication (CAD on Fusion 360, 3D printing, bending)}
+    \end{itemize}
+}
+
+\end{document}
